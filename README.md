@@ -112,9 +112,10 @@ Optional integration tests use local resources.
 
 On an Apple Silicon Mac with the release key, increment both version fields in `Scripts/Info.plist`. Run `swift test` and `./Scripts/release.sh`. The script checks the public key and signs and verifies the ZIP and feed using the Keychain account `dev.agentdisk.mac.AgentDust`. Keep the private key out of the repository.
 
+Write **English first, then Simplified Chinese** in `docs/releases/v<version>.md`. Follow the [0.5.4 example](docs/releases/v0.5.4.md) and cover the same changes and installation notes in both languages. Run `./Scripts/publish.sh --check` to validate the headings and content before publishing.
+
 Push the matching commit and tag, then publish both assets in the same stable release. Do not modify the signed files.
 
 ```sh
-version=$(plutil -extract CFBundleShortVersionString raw -o - Scripts/Info.plist)
-gh release create "v$version" "dist/release/AgentDust-$version.zip" dist/release/appcast.xml --verify-tag --title "AgentDust $version" --generate-notes
+./Scripts/publish.sh
 ```

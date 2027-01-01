@@ -111,9 +111,10 @@ open dist/AgentDust.app
 
 在持有发布密钥的 Apple Silicon Mac 上，递增 `Scripts/Info.plist` 中的版本号和构建号，运行 `swift test` 和 `./Scripts/release.sh`。脚本使用钥匙串账号 `dev.agentdisk.mac.AgentDust`，检查公钥、签名并验证 ZIP 和更新列表。私钥不进入仓库。普通本地构建只需 `./build.sh`。
 
+每次发布都要在 `docs/releases/v<版本号>.md` 中编写双语说明，**英文在前，简体中文在后**。参照 [0.5.4 示例](docs/releases/v0.5.4.md)，两种语言都应包含相同的变更和安装注意事项。发布前运行 `./Scripts/publish.sh --check` 检查标题顺序和内容。
+
 提交并推送对应版本的源码和标签后，使用以下命令将两个附件发布到同一正式版本。应用读取 latest 指向的 appcast.xml，请勿修改签名后的附件。
 
 ```sh
-version=$(plutil -extract CFBundleShortVersionString raw -o - Scripts/Info.plist)
-gh release create "v$version" "dist/release/AgentDust-$version.zip" dist/release/appcast.xml --verify-tag --title "AgentDust $version" --generate-notes
+./Scripts/publish.sh
 ```
